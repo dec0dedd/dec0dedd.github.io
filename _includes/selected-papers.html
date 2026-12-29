@@ -1,0 +1,15 @@
+{% include base_path %}
+<div class="papers">
+{% for paper in site.publications reversed %}
+<div class="paper">
+{% if paper.image %}<div class="paper__image"><img src="{{ paper.image | prepend: '/images/' | prepend: base_path }}" alt="" /></div>{% endif %}
+<div class="paper__body">
+<h3 class="paper__title"><a href="{{ paper.link }}">{{ paper.title }}</a></h3>
+<p class="paper__authors">{{ paper.authors | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+<p class="paper__venue">{{ paper.venue }}</p>
+{% if paper.description %}<p class="paper__description">{{ paper.description }}</p>{% endif %}
+{% if paper.pdf or paper.code %}<p class="paper__links">{% if paper.pdf %}<a href="{{ paper.pdf }}">PDF</a>{% endif %}{% if paper.code %}<a href="{{ paper.code }}">Code</a>{% endif %}</p>{% endif %}
+</div>
+</div>
+{% endfor %}
+</div>

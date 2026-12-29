@@ -1,0 +1,71 @@
+/* Selected papers on the homepage (_includes/selected-papers.html) */
+
+.paper {
+  display: flex;
+  gap: 1.5em;
+  padding: 1em 0 1.5em;
+  border-bottom: 1px solid var(--global-border-color);
+
+  p {
+    margin: 0 0 0.4em;
+    font-size: 0.9em;
+  }
+}
+
+.paper__image {
+  flex: 0 0 120px;
+
+  img {
+    width: 100%;
+    border: 1px solid var(--global-border-color);
+    border-radius: 4px;
+  }
+}
+
+.paper__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.paper .paper__title {
+  margin: 0 0 0.4em;
+  font-size: 1.05em;
+
+  a {
+    color: var(--global-text-color);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.paper__authors strong {
+  color: var(--global-link-color);
+}
+
+.paper .paper__links {
+  margin: 0.8em 0 0;
+
+  a {
+    display: inline-block;
+    margin-right: 0.8em;
+    padding: 0.2em 0.9em;
+    border: 1px solid var(--global-border-color);
+    border-radius: 4px;
+    color: var(--global-text-color);
+  }
+}
+
+@media (max-width: 600px) {
+  .paper {
+    flex-direction: column;
+    gap: 0.8em;
+  }
+
+  .paper__image {
+    flex-basis: auto;
+    width: 120px;
+  }
+}
